@@ -1,11 +1,12 @@
 name: 'Shoutbox'
 type: module
-description: Taoti's fork of the Shoutbox module for Drupal 9 or 10
-core_version_requirement: ^9 || ^10
+description: "Taoti's fork of the Shoutbox module for Drupal 10 and 11"
+core_version_requirement: ^10.3 || ^11
 package: 'Shoutbox'
 
-php: 8.1
+php: 8.3
 
 dependencies:
+  - drupal:text
   - drupal:user
   - drupal:views

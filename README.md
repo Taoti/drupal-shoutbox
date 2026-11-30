@@ -1,6 +1,6 @@
-# Shoutbox for drupal 9 or 10
+# Shoutbox for Drupal 10.3+ and 11
 ## Disclaimer
-This is a work in progress module for drupal 9 or 10.
+This is a work in progress module for Drupal 10.3+ and Drupal 11 (PHP 8.3 or later).
 
 It allows to create multiple shoutboxes, and provide a block to see it.
 

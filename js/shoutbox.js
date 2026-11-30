@@ -10,7 +10,7 @@
      */
     Drupal.behaviors.shoutbox = {
         attach: function (context, settings) {
-            $('.js-load-shouts').once('shoutbox').click(function (e) {
+            $(once('shoutbox', '.js-load-shouts', context)).on('click', function (e) {
                 e.preventDefault();
                 var link = e.target;
                 var shoutbox = parseInt($(link).attr('data-shoutbox'));

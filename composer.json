@@ -1,7 +1,7 @@
 {
     "name": "taoti/shoutbox",
     "type": "drupal-module",
-    "description": "Shoutbox module for drupal 9 or 10",
+    "description": "Shoutbox module for Drupal 10 and 11",
     "authors": [
         {
             "name": "Kevin Gautreau",
@@ -12,6 +12,10 @@
     ],
     "keywords": ["Drupal"],
     "homepage": "https://www.drupal.org/project/shoutbox",
+    "require": {
+        "php": ">=8.3",
+        "drupal/core": "^10.3 || ^11"
+    },
     "minimum-stability": "dev",
     "support": {
         "issues": "https://www.drupal.org/project/issues/shoutbox",
