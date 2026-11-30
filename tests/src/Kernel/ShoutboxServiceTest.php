@@ -46,6 +46,9 @@ class ShoutboxServiceTest extends KernelTestBase {
     $this->installEntitySchema('shoutbox');
     $this->installEntitySchema('shout');
     $this->installConfig(['system']);
+    // User 1 bypasses every access check; create it first so the users made
+    // in the tests get only the permissions they are given.
+    $this->createUser();
     $this->service = $this->container->get('shoutbox.service');
   }
 
