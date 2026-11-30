@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Drupal\shoutbox\Entity\AccessControlHandler;
 
 use Drupal\Core\Entity\EntityAccessControlHandler;

@@ -1,27 +1,28 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace Drupal\shoutbox\Plugin\Block;
 
 use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Block\Attribute\Block;
 use Drupal\Core\Block\BlockBase;
 use Drupal\Core\Entity\EntityStorageInterface;
 use Drupal\Core\Entity\EntityViewBuilderInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\Session\AccountInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\shoutbox\ShoutboxService;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Provides a 'ShoutboxBlock' block.
- *
- * @Block(
- *  id = "shoutbox_block",
- *  admin_label = @Translation("Shoutbox"),
- * )
  */
+#[Block(
+  id: 'shoutbox_block',
+  admin_label: new TranslatableMarkup('Shoutbox'),
+)]
 class ShoutboxBlock extends BlockBase implements ContainerFactoryPluginInterface {
 
   /**
@@ -43,7 +44,7 @@ class ShoutboxBlock extends BlockBase implements ContainerFactoryPluginInterface
    * {@inheritdoc}
    */
   public function defaultConfiguration() {
-    return [] + parent::defaultConfiguration();
+    return ['shoutbox' => NULL] + parent::defaultConfiguration();
   }
 
   /**
@@ -56,7 +57,7 @@ class ShoutboxBlock extends BlockBase implements ContainerFactoryPluginInterface
       '#default_value' => $this->configuration['shoutbox'],
       '#options' => $this->shoutbox->getShoutboxAsArray(),
       '#weight' => '0',
-      'required' => TRUE,
+      '#required' => TRUE,
     ];
 
     return $form;
@@ -80,7 +81,13 @@ class ShoutboxBlock extends BlockBase implements ContainerFactoryPluginInterface
    * {@inheritdoc}
    */
   public function build() {
-    $shoutbox = $this->shoutboxStorage->load($this->configuration['shoutbox']);
+    $shoutbox = $this->configuration['shoutbox']
+      ? $this->shoutboxStorage->load($this->configuration['shoutbox'])
+      : NULL;
+    if (!$shoutbox) {
+      return [];
+    }
+
     return $this->viewBuilder->view($shoutbox);
   }
 

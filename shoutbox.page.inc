@@ -7,7 +7,7 @@
  * Page callback for Shoutbox entities.
  */
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 use Drupal\Core\Render\Element;
 use Drupal\shoutbox\Entity\Shout;

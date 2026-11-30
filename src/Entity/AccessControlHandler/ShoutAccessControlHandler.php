@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Drupal\shoutbox\Entity\AccessControlHandler;
 
 use Drupal\Core\Entity\EntityAccessControlHandler;
@@ -18,7 +20,7 @@ class ShoutAccessControlHandler extends EntityAccessControlHandler {
    * {@inheritdoc}
    */
   protected function checkAccess(EntityInterface $entity, $operation, AccountInterface $account) {
-    /** @var \Drupal\shoutbox\Entity\ShoutInterface $entity */
+    /** @var \Drupal\shoutbox\Entity\Shout $entity */
     switch ($operation) {
       case 'view':
         if (!$entity->isPublished()) {

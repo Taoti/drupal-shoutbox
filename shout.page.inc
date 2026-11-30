@@ -7,7 +7,7 @@
  * Page callback for Shout entities.
  */
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 use Drupal\Core\Render\Element;
 
@@ -37,7 +37,8 @@ function template_preprocess_shout(array &$variables): void {
     'name' => $author->getDisplayName(),
     'url' => $author->toUrl()->toString(),
   ];
-  if ($author->hasField('user_picture') && $avatar = $author->get('user_picture')->referencedEntities()[0]) {
+  if ($author->hasField('user_picture') && !$author->get('user_picture')->isEmpty()) {
+    $avatar = $author->get('user_picture')->referencedEntities()[0];
     $variables['author']['avatar'] = [
       '#theme' => 'image_style',
       '#width' => NULL,
